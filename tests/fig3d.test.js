@@ -38,3 +38,15 @@ test('squat: thighs reach parallel, feet stay planted', () => {
   assert.ok(b.hpL[1] <= b.knL[1] + 0.02, 'hip at or below knee height');
   assert.ok(Math.hypot(a.anL[0] - b.anL[0], a.anL[1] - b.anL[1], a.anL[2] - b.anL[2]) < 0.005);
 });
+
+test('hanging on the bar: feet stay clear of the floor through the whole rep', () => {
+  for (const id of ['pullup', 'chinup']) for (const k of [0, 0.5, 1]) {
+    const j = solve3d(POSES[id], k).joints;
+    assert.ok(Math.min(j.anL[1], j.anR[1]) > 0.5, `${id}@${k}: ankles ${Math.min(j.anL[1], j.anR[1]).toFixed(2)} m`);
+  }
+});
+
+test('push-up: the chest stops just above the floor', () => {
+  const j = solve3d(POSES.pushup, 1).joints;
+  assert.ok(j.chest[1] > 0.17 && j.chest[1] < 0.3, `chest at ${j.chest[1].toFixed(2)} m`);
+});

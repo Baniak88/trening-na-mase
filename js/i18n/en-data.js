@@ -91,7 +91,7 @@ export const EN_DATA=[
 ["Plecy i biodra dociśnięte do siedziska","Back and hips pressed into the seat"],
 ["Biodra odrywają się","Hips lifting off"],
 ["Wypychanie bioder z siedziska pomaga zarzucić ciężar i zdejmuje pracę z mięśnia czworogłowego.","Pushing your hips off the seat helps heave the weight and takes work away from the quadriceps."],
-["Prostowanie nóg to jedyne ćwiczenie, które mocno rozwija prosty uda (przysiady robią to słabo). W badaniu Maeo (2023) wersja siedząca dała większy przyrost prostego uda niż leżąca.","Leg extensions are the only exercise that strongly builds the rectus femoris (squats do it poorly). In Maeo (2023) the seated version gave more rectus femoris growth than the lying one."],
+["Prostowanie nóg to jedyne ćwiczenie, które mocno rozwija prosty uda (przysiady i suwnica robią to słabo). W badaniu Maeo (2025) prosty uda urósł o 13% po prostowaniu nóg i tylko o 1% po suwnicy. Odchylone oparcie (mniejsze zgięcie w biodrze) rozciąga go bardziej i daje większy przyrost.","Leg extensions are the only exercise that strongly builds the rectus femoris (squats and the leg press do it poorly). In Maeo (2025) the rectus femoris grew 13% with leg extensions and only 1% with the leg press. A reclined backrest (less hip flexion) stretches it more and gives more growth."],
 ["Gryf nad środkiem stopy, blisko piszczeli","Bar over midfoot, close to your shins"],
 ["Plecy neutralne, łopatki nad gryfem","Neutral back, shoulder blades over the bar"],
 ["Pchaj podłogę nogami, biodra i barki wstają razem","Push the floor away with your legs, hips and shoulders rise together"],

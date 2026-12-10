@@ -35,7 +35,7 @@ const T = {
   skull: 'Leżąc z ramieniem odchylonym za głowę: częściowo rozciągnięta głowa długa, pracują wszystkie trzy głowy.',
   squat: 'Przysiad, suwnica i wykroki rozwijają głównie mięśnie obszerne. Prosty uda pracuje słabo, bo jednocześnie zgina biodro. Mocno pracuje pośladkowy wielki.',
   lunge: 'Wykroki: mięśnie obszerne i pośladkowy wielki; pośladkowy średni trzyma miednicę w równowadze.',
-  legext: 'Prostowanie nóg to jedyne ćwiczenie, które mocno rozwija prosty uda (przysiady robią to słabo). W badaniu Maeo (2023) wersja siedząca dała większy przyrost prostego uda niż leżąca.',
+  legext: 'Prostowanie nóg to jedyne ćwiczenie, które mocno rozwija prosty uda (przysiady i suwnica robią to słabo). W badaniu Maeo (2025) prosty uda urósł o 13% po prostowaniu nóg i tylko o 1% po suwnicy. Odchylone oparcie (mniejsze zgięcie w biodrze) rozciąga go bardziej i daje większy przyrost.',
   hinge: 'Ruch z biodra przy prawie prostych kolanach: głównie głowa długa dwugłowego uda i pośladkowy wielki. Półścięgnisty pracuje słabiej.',
   seatedCurl: 'Siedząc dwugłowe są rozciągnięte w biodrze. W badaniu Maeo (2021) wszystkie tylne mięśnie uda, zwłaszcza głowa długa dwugłowego, urosły bardziej niż przy uginaniu leżąc.',
   lyingCurl: 'Leżąc: mocno półścięgnisty, głowa długa dwugłowego słabiej. Przyrost mniejszy niż w wersji siedzącej (Maeo 2021).',
