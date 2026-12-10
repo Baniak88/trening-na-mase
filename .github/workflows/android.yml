@@ -54,14 +54,17 @@ jobs:
 
       - name: Plik do wydania
         if: success()
-        run: cp android/app/build/outputs/apk/release/app-release.apk trening-na-mase.apk
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk trening-na-mase.apk
+          # release name follows versionName in build.gradle, so it never drifts from the APK
+          echo "VER=$(sed -n "s/.*versionName '\\([0-9.]*\\)'.*/\\1/p" android/app/build.gradle)${{ github.run_number }}" >> "$GITHUB_ENV"
 
       - name: Wydanie na GitHubie (dla Obtainium)
         if: success()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.10.${{ github.run_number }}
-          name: Mój Trener 2.10.${{ github.run_number }}
+          tag_name: v${{ env.VER }}
+          name: Mój Trener ${{ env.VER }}
           body: Automatyczna kompilacja z ${{ github.sha }}.
           files: trening-na-mase.apk
           make_latest: true
