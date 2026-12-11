@@ -87,3 +87,11 @@ test('rest timer settings and a running rest survive migration', () => {
   assert.equal(s.draft.rest.total, 90);
   assert.equal(migrate({draft: {ex: [], rest: {end: 'soon'}}}).draft.rest, null);
 });
+
+test('2.12: the old navy default moves to the Volt look once, a later navy choice stays', () => {
+  assert.equal(migrate({settings: {theme: 'navy'}}).settings.theme, 'volt');
+  assert.equal(migrate({settings: {theme: 'light'}}).settings.theme, 'light');
+  assert.equal(migrate({settings: {theme: 'navy', uiv: 1}}).settings.theme, 'navy');
+  assert.equal(migrate({settings: {theme: 'bogus', uiv: 1}}).settings.theme, 'volt');
+  assert.equal(migrate(null).settings.theme, 'volt');
+});

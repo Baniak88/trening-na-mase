@@ -342,6 +342,8 @@ function ensure() {
 }
 
 const _c = new THREE.Color(), _p = new THREE.Color(COL.p), _s = new THREE.Color(COL.s);
+/** Muscle colours (main, assisting) for the current theme; call before mount3d. */
+export function setTint(p = COL.p, s = COL.s) { _p.set(p); _s.set(s); mats().accent.color.set(p); }
 const _sh = new THREE.Color(COL.shorts), _shoe = new THREE.Color(COL.shoe), _eye = new THREE.Color(0xAEB7C6), _hair = new THREE.Color(COL.hair), _k = new THREE.Color();
 /** Colours the skin: main muscles orange, assisting ones light, plus shorts, shoes, hair and eyes. m = {key: 1 | 0.5}. */
 export function setMuscles(F, m) {

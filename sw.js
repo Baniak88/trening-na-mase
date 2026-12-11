@@ -1,7 +1,7 @@
 /* Service worker: the app works offline at the gym.
  * App files: cache first, refreshed on each new version (bump VERSION).
  * Google Fonts: served from cache, refreshed in the background. */
-const VERSION = 'v2.11.0';
+const VERSION = 'v2.12.0';
 const CACHE = 'tnm-' + VERSION;
 const APP = [
   './',
@@ -34,6 +34,19 @@ const APP = [
   'icons/icon-512.png',
   'icons/maskable-512.png',
   'icons/apple-touch-icon.png',
+  'fonts/barlow-condensed-700-latin.woff2',
+  'fonts/barlow-condensed-700-latin-ext.woff2',
+  'fonts/barlow-condensed-800-latin.woff2',
+  'fonts/barlow-condensed-800-latin-ext.woff2',
+  'img/hero/full.webp',
+  'img/hero/chestsh.webp',
+  'img/hero/shoulders.webp',
+  'img/hero/back.webp',
+  'img/hero/arms.webp',
+  'img/hero/legs.webp',
+  'img/hero/glutes.webp',
+  'img/hero/abs.webp',
+  'img/hero/forearms.webp',
 ];
 
 self.addEventListener('install', e => {

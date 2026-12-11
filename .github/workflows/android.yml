@@ -31,7 +31,7 @@ jobs:
       - name: Kopiowanie aplikacji do APK
         run: |
           mkdir -p android/app/src/main/assets/www
-          cp -r index.html manifest.webmanifest css js icons img android/app/src/main/assets/www/
+          cp -r index.html manifest.webmanifest css js icons img fonts android/app/src/main/assets/www/
 
       - name: Budowanie APK
         run: |

@@ -873,3 +873,136 @@ select,.field input,.pe-in{background:var(--sunk);border-radius:10px}
 .pe-acts .danger-link{margin-left:auto}
 .chip.rest-go{border:0;color:inherit;cursor:pointer;min-height:32px}
 .chip.rest-go:active{background:var(--accent-soft);color:var(--accent)}
+/* ---------- 2.12: "Volt" theme (default): graphite, lime accent, condensed uppercase headings ---------- */
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-700-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/barlow-condensed-800-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/barlow-condensed-800-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root[data-theme="volt"]{
+  --bg:#0E0F11; --surface:#1A1C20; --sunk:#25282D; --ink:#F4F5F1; --muted:#8B9198; --line:#2D3137;
+  --accent:#D4FF3A; --accent-ink:#0E0F11; --accent-soft:#2A3216; --lime-glow:rgba(212,255,58,.35);
+  --ok:#D4FF3A; --ok-fill:#D4FF3A; --ok-soft:#2A3216; --warn:#FFB547; --warn-soft:#3A3122; --danger:#FF5C5C; --danger-soft:#3A1F22;
+  --body-base:#2E3238; --fig:#A9B0B9; --fig-line:#0B0C0E; --fig-far:#4A5058; --fig-far-line:#141619; --muscle:#D4FF3A; --muscle-edge:#7E9A12; --fig-hi:#E8EBEE;
+  --pad:#565C65; --eq:#8C939B; --eq2:#33373D; --plate:#C3C8CE; --shoe:#2A2D33; --mark:#D4FF3A; --panel-a:#24272C; --panel-b:#1C1E22;
+  --p20:#3D6BF0; --p2:#4B5057; --p5e:#5E646B; --sleeve:#6E747B; --seg-on:#3A3E45;
+  --ill-p:#B8EE00; --ill-s:#DCF38C;
+  --display:"Barlow Condensed","Arial Narrow",var(--body); --r:22px; color-scheme:dark}
+:root[data-theme="volt"] body{background:var(--bg)}
+/* headings: condensed, heavy, uppercase */
+:root[data-theme="volt"] :is(.ab-title,.today h2,.hero h2,.step-t,.sheet-h h2,.pl-name,.plan-sum h2,.big-num,.empty h3,.wk-h h3,.summary h3,.sec-h,.vt-title){font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:.98}
+:root[data-theme="volt"] .ab-title{font-size:32px}
+:root[data-theme="volt"] #abLeft .ab-back+.ab-title{font-size:24px;font-weight:800}
+:root[data-theme="volt"] .ab-t2 .ab-title{font-size:26px}
+:root[data-theme="volt"] .sec-h{font-size:24px;font-weight:700}
+:root[data-theme="volt"] .step-t{font-size:38px}
+:root[data-theme="volt"] .step-t em{font-style:normal;color:var(--accent)}
+:root[data-theme="volt"] .step-n,:root[data-theme="volt"] .eyebrow{font:700 12px/1.2 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+:root[data-theme="volt"] .pl-name{font-size:40px}
+:root[data-theme="volt"] .sheet-h h2{font-size:32px}
+:root[data-theme="volt"] .stat .v,:root[data-theme="volt"] .ab-clock{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.01em}
+:root[data-theme="volt"] .ab-clock{font-size:22px;color:var(--accent)}
+:root[data-theme="volt"] .sec-t{font:700 13px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* surfaces: big soft radii, no borders */
+:root[data-theme="volt"] :is(.card,.tile,.part,.list,.linkcard,.evi,.pe-ex,.welcome){border-radius:22px;border:0}
+:root[data-theme="volt"] .sheet{border-radius:26px 26px 0 0;background:var(--surface)}
+:root[data-theme="volt"] .appbar{background:color-mix(in srgb,var(--bg) 86%,transparent);border-bottom:0}
+:root[data-theme="volt"] .atl-head{border-bottom:0}
+:root[data-theme="volt"] .search,:root[data-theme="volt"] select,:root[data-theme="volt"] .field input,:root[data-theme="volt"] .pe-in{border-radius:999px;background:var(--surface);padding-inline:18px}
+/* buttons: pills, lime primary with dark text */
+:root[data-theme="volt"] .btn{border-radius:999px;background:var(--sunk);color:var(--ink)}
+:root[data-theme="volt"] .btn.ghost{background:transparent;color:var(--accent)}
+:root[data-theme="volt"] .btn.primary,:root[data-theme="volt"] .btn.ok{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 24px -10px var(--lime-glow)}
+:root[data-theme="volt"] .btn.big{min-height:56px;border-radius:999px;font:800 19px/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+:root[data-theme="volt"] .btn.big:not(.primary):not(.ok){background:var(--sunk);color:var(--ink)}
+:root[data-theme="volt"] .btn.danger{background:var(--danger-soft);color:var(--danger)}
+:root[data-theme="volt"] :is(.pill[aria-pressed="true"],.mtog[aria-pressed="true"],.wdpick button[aria-selected="true"],.wdname.now,.week-list li.open .wdname,.hchip.w2,.addplus){background:var(--accent);color:var(--accent-ink)}
+:root[data-theme="volt"] .wdpick button[aria-selected="true"].has::after{background:var(--accent-ink)}
+:root[data-theme="volt"] .pill,:root[data-theme="volt"] .mtog,:root[data-theme="volt"] .crumbs button{border-radius:999px}
+:root[data-theme="volt"] .pill.tog[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+:root[data-theme="volt"] .hchip.w1,:root[data-theme="volt"] .chip.pr,:root[data-theme="volt"] .chip.m.prim,:root[data-theme="volt"] .evb.B{background:var(--accent-soft);color:var(--accent)}
+:root[data-theme="volt"] .evb.A,:root[data-theme="volt"] .evok{background:var(--accent);color:var(--accent-ink)}
+:root[data-theme="volt"] :is(.tabs button[aria-current="page"],.ab-icon,.ab-back,.linkbtn,.sheet-back,.pl-count,a){color:var(--accent)}
+:root[data-theme="volt"] .seg,:root[data-theme="volt"] .stabs{border-radius:999px;padding:4px;background:var(--sunk)}
+:root[data-theme="volt"] .seg button,:root[data-theme="volt"] .stabs button{border-radius:999px;font-weight:600}
+:root[data-theme="volt"] .seg button[aria-pressed="true"],:root[data-theme="volt"] .stabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+/* session: set dots and set pills */
+:root[data-theme="volt"] .dot{background:var(--surface);border:0;color:var(--muted)}
+:root[data-theme="volt"] .dot.done{background:var(--accent);color:var(--accent-ink)}
+:root[data-theme="volt"] .dot.cur{box-shadow:0 0 0 2px var(--accent),0 0 18px -2px var(--lime-glow);color:var(--accent)}
+:root[data-theme="volt"] .dot.cur.done{color:var(--accent-ink)}
+:root[data-theme="volt"] .sp{border-radius:16px}
+:root[data-theme="volt"] .sp.sel{box-shadow:0 0 0 2px var(--accent)}
+:root[data-theme="volt"] .sp.done,:root[data-theme="volt"] .sp[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+/* bottom tab bar: dark, floating, lime active icon */
+:root[data-theme="volt"] .tabs{background:#121316;border-top:0;box-shadow:0 -12px 30px -18px rgba(0,0,0,.9)}
+:root[data-theme="volt"] .tabs button{font:600 10px/1 var(--body);letter-spacing:.02em;gap:5px}
+:root[data-theme="volt"] .tabs button svg{width:42px;height:30px;padding:4px 10px;border-radius:999px;box-sizing:border-box;transition:background .2s}
+:root[data-theme="volt"] .tabs button[aria-current="page"] svg{background:var(--accent);stroke:var(--accent-ink)}
+:root[data-theme="volt"] .tabs button[aria-current="page"]{color:var(--ink)}
+/* rest timer: big condensed countdown, lime ring buttons */
+:root[data-theme="volt"] .rest .in{background:#16181B;color:var(--ink);border-radius:26px;padding:14px 16px 14px 20px;box-shadow:0 0 0 1px #2A2E34,0 18px 40px -12px rgba(0,0,0,.8)}
+:root[data-theme="volt"] .rest .lbl{font:700 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);opacity:1}
+:root[data-theme="volt"] .rest .tm{font:800 54px/1 var(--display);letter-spacing:.01em;color:var(--ink)}
+:root[data-theme="volt"] .rest .ctl{gap:8px;align-items:center}
+:root[data-theme="volt"] .rest .ctl button{min-width:48px;min-height:48px;border-radius:50%;border:0;background:var(--sunk);color:var(--ink);font:700 14px var(--display);letter-spacing:.02em;opacity:1}
+:root[data-theme="volt"] .rest .ctl #restSkip{min-width:58px;min-height:58px;background:var(--accent);color:var(--accent-ink);font-size:15px;text-transform:uppercase;box-shadow:0 0 22px -4px var(--lime-glow)}
+:root[data-theme="volt"] .rest .pb{height:5px;background:var(--sunk)}
+:root[data-theme="volt"] .rest .pb b{background:var(--accent);box-shadow:0 0 10px var(--lime-glow)}
+:root[data-theme="volt"] .rest.go .in{background:var(--accent);color:var(--accent-ink)}
+:root[data-theme="volt"] .rest.go .tm,:root[data-theme="volt"] .rest.go .lbl{color:var(--accent-ink)}
+:root[data-theme="volt"] .rest.go .ctl button{background:rgba(0,0,0,.12);color:var(--accent-ink)}
+:root[data-theme="volt"] .rest.go .ctl #restSkip{background:var(--accent-ink);color:var(--accent)}
+/* session banner */
+:root[data-theme="volt"] #sessBanner .bn{border-radius:999px;padding-left:20px}
+:root[data-theme="volt"] #sessBanner .bn-go{background:var(--accent-ink);color:var(--accent)}
+:root[data-theme="volt"] #sessBanner .bn-bar{background:var(--accent-ink);opacity:.35}
+/* drawings: orange muscles turned lime, the light panel softened */
+:root[data-theme="volt"] :is(img.ill,.ill img,.inl img,.thumb img,.part-ph img,.photos img,.frames img){filter:url(#lime)}
+:root[data-theme="volt"] .thumb,:root[data-theme="volt"] .thumb img,:root[data-theme="volt"] .inl.photo{background:#EDEFF2}
+:root[data-theme="volt"] .inl-wrap{border-radius:22px}
+:root[data-theme="volt"] .thumb{border-radius:14px}
+/* 3D stage: dark studio */
+:root[data-theme="volt"] .stage3d{border-radius:24px;background:radial-gradient(90% 75% at 50% 36%,#3A3F47 0%,#22252A 55%,#141518 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+:root[data-theme="volt"] .stage3d .phtag{background:var(--accent);color:var(--accent-ink);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11px}
+:root[data-theme="volt"] .stage3d .hint3d{color:rgba(255,255,255,.4)}
+/* tiles on Start: monochrome icon chips */
+:root[data-theme="volt"] .tile .ticon,:root[data-theme="volt"] .lrow .ticon{background:var(--sunk)!important}
+:root[data-theme="volt"] .tile .ticon svg,:root[data-theme="volt"] .lrow .ticon svg{stroke:var(--accent)}
+:root[data-theme="volt"] .tile b{font:800 20px/1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin-top:12px}
+:root[data-theme="volt"] .part b{font:800 22px/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+:root[data-theme="volt"] .toast{background:var(--accent);color:var(--accent-ink);font-weight:700}
+:root[data-theme="volt"] #updateBar button{border-radius:999px}
+:root[data-theme="volt"] .msg.me{background:var(--accent);color:var(--accent-ink)}
+:root[data-theme="volt"] .sp.done small{color:var(--accent-ink);opacity:.7}
+/* Volt: Start screen hero with the 3D render, three stat tiles, the week's sets chart */
+:root[data-theme="volt"] .hero.pic{position:relative;overflow:hidden;min-height:300px;padding:22px 20px 20px;justify-content:flex-end;background:radial-gradient(120% 90% at 85% 30%,#30353C 0%,#1D2024 55%,#16181B 100%)}
+:root[data-theme="volt"] .hero.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,19,22,.9) 0%,rgba(18,19,22,.5) 45%,rgba(18,19,22,0) 70%),linear-gradient(0deg,rgba(18,19,22,.95) 0%,rgba(18,19,22,.6) 26%,rgba(18,19,22,0) 45%);pointer-events:none}
+:root[data-theme="volt"] .hero.pic>*:not(.hero-img){position:relative;z-index:1}
+:root[data-theme="volt"] .hero-img{position:absolute;right:-4px;top:12px;height:76%;max-width:64%;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 16px 30px rgba(0,0,0,.55))}
+:root[data-theme="volt"] .hero.pic h2{font-size:46px;max-width:68%}
+:root[data-theme="volt"] .hero.pic .muted{max-width:62%;color:#B7BDC4}
+:root[data-theme="volt"] .hero.pic .eyebrow{color:var(--accent)}
+:root[data-theme="volt"] .hero.pic .hero-btns{margin-top:6px}
+.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.st3{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px 12px;border-radius:20px;background:var(--surface);text-align:center;min-width:0}
+.st3 svg{width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.st3 b{font:800 28px/1 var(--display);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.st3 span{font:700 11px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.st3 small{font-size:11px;color:var(--muted);line-height:1.2}
+.wkchart{display:flex;flex-direction:column;gap:14px;padding:18px 18px 14px}
+.wkc-h{display:flex;justify-content:space-between;align-items:baseline}
+.wkc-v{font-size:13px;color:var(--muted)}
+.wkc-v b{font:800 22px/1 var(--display);color:var(--ink);margin-right:2px}
+.wkc-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;height:118px;align-items:end}
+.wkc-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:100%}
+.wkc-bar{width:100%;max-width:30px;border-radius:10px;background:var(--sunk);transition:height .4s}
+.wkc-bar[data-zero]{opacity:.6}
+.wkc-col.now .wkc-bar{background:var(--accent);box-shadow:0 0 18px -2px var(--lime-glow);opacity:1}
+.wkc-d{font:700 10px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wkc-col.now .wkc-d{color:var(--accent)}
+/* Volt: muscle-group cards show the 3D render on a dark stage */
+:root[data-theme="volt"] .part-ph{background:radial-gradient(100% 90% at 50% 30%,#363B42 0%,#202327 60%,#17191C 100%);display:grid;place-items:end center;padding:10px 8px 0}
+:root[data-theme="volt"] .part-ph img.hero-part{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+:root[data-theme="volt"] .stat{border-radius:20px;border:0}
+:root[data-theme="volt"] .stat .v{font-size:32px;font-weight:800;line-height:1}
+:root[data-theme="volt"] .stat .k{font:700 10px/1.25 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}

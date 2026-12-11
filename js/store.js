@@ -17,7 +17,7 @@ export function defaultState() {
     v: 1,
     settings: {
       mode: 'auto', plan: 'fbw3', next: 0, profile: 'gym', duration: 60, focus: 'auto',
-      bar: 20, bw: 80, subs: {}, exclude: [], cycleStart: null, welcomed: false, updatedAt: 0, dayPick: null, theme: 'navy', lang: 'auto',
+      bar: 20, bw: 80, subs: {}, exclude: [], cycleStart: null, welcomed: false, updatedAt: 0, dayPick: null, theme: 'volt', uiv: 1, lang: 'auto',
       restAuto: true, restSound: true,
     },
     profiles: defaultProfiles(),
@@ -77,7 +77,10 @@ export function migrate(d) {
   if (!PLANS[s.settings.plan] && !s.customPlans.some(p => p.id === s.settings.plan)) s.settings.plan = 'fbw3';
   for (const k in s.settings.subs) if (!EX[s.settings.subs[k]]) delete s.settings.subs[k];
   if (!['auto', 'plan'].includes(s.settings.mode)) s.settings.mode = 'auto';
-  if (!['navy', 'light', 'system', 'dark'].includes(s.settings.theme)) s.settings.theme = 'navy';
+  // 2.12: the new Volt look replaces the old navy default once; picking navy again afterwards sticks
+  if (!(o0(d.settings).uiv >= 1) && s.settings.theme === 'navy') s.settings.theme = 'volt';
+  s.settings.uiv = 1;
+  if (!['volt', 'navy', 'light', 'system', 'dark'].includes(s.settings.theme)) s.settings.theme = 'volt';
   if (!['auto', 'pl', 'en'].includes(s.settings.lang)) s.settings.lang = 'auto';
   if (Array.isArray(d.profiles) && d.profiles.length) {
     s.profiles = d.profiles.filter(p => p && p.id && Array.isArray(p.equip)).map(p => ({id: String(p.id), name: String(p.name || 'Siłownia'), equip: p.equip.filter(e => ALL.includes(e))}));

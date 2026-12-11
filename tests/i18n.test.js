@@ -62,3 +62,8 @@ test('English texts use British spelling', async () => {
   const all = [...Object.values(EN), ...Object.values(EN_PATTERNS), ...EN_DATA.map(p => p[1]), ...LIB.flatMap(e => [e.en, ...(e.cues || [])])];
   assert.deepEqual(all.filter(t => typeof t === 'string' && US.test(t)), []);
 });
+
+test('2.12 Start screen texts have English versions', () => {
+  for (const t of ['Ten tydzień', 'treningi', 'serie', 'partie', 'gotowe do treningu', 'Grafit i limonka']) assert.notEqual(tr(t), null, t);
+  assert.equal(tr('Serie w kolejnych dniach tygodnia: 0, 12, 0, 0, 9, 0, 0'), 'Sets on each day of the week: 0, 12, 0, 0, 9, 0, 0');
+});
