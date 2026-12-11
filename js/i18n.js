@@ -57,7 +57,7 @@ function one(t) {
   return viaPattern(t);
 }
 
-const SYM = /^([\s✓✕↻›‹▾▸+−•↑↓▶❚·(„"]*)(.*?)([\s›▾✓:…·)”".!?]*)$/;
+const SYM = /^([\s✓✕↻›‹▾▸+−•↑↓▶❚·(„"]*)(.*?)([\s›▾✓:…·)”".!?+]*)$/;
 /** Exact phrase, number pattern, or the same with leading/trailing symbols kept. */
 function core(t) {
   const r = one(t);
@@ -70,15 +70,17 @@ function core(t) {
     const c = one(m[2]); if (c != null) return m[1] + c + m[3];
   }
   // Known Polish openings followed by a value ("Ostatnio 80 kg × 8").
-  for (const [pl, en] of EN_PREFIX) if (t.startsWith(pl)) { const rest = t.slice(pl.length); const r2 = en + (tr(rest) ?? replaced(rest)); if (!looksPolish(r2)) return r2; }
+  for (const [pl, en] of EN_PREFIX) if (t.startsWith(pl)) { const rest = t.slice(pl.length); const r2 = en + (tr(rest) ?? quoted(rest)); if (!looksPolish(r2)) return r2; }
   const q = replaced(t);
   return q !== t && !looksPolish(q) ? q : null;
 }
 /** Word-level replacements for values such as "12 kg na hantel". */
 const replaced = t => EN_REPLACE.reduce((a, [pl, en]) => a.split(pl).join(en), t);
+/** A quoted name followed by more text (“Góra / Dół” i dopasuj…): the name and the rest are translated apart. */
+const quoted = t => { const i = t.indexOf('”'); return i < 1 ? replaced(t) : (tr(t.slice(0, i)) ?? t.slice(0, i)) + replaced(t.slice(i)); };
 
 /** Separators, from the loosest to the tightest: a phrase is split at the first level that helps. */
-const SEPS = [/( · | — | – )/, /(: | \/ )/, /(\. )/, /(, )/];
+const SEPS = [/( · | — | – )/, /(: | \/ )/, /(\. )/, /(, )/, /( \+ )/];
 /** Translates one phrase; returns null when nothing matched. Joined phrases go piece by piece; a piece left in Polish fails the whole. */
 export function tr(text, lvl = 0) {
   const t = clean(text);

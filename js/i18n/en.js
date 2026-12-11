@@ -339,6 +339,7 @@ export const EN={
 "Grafit i limonka": "Graphite and lime",
 "Granatowy": "Navy",
 "Ten tydzień": "This week",
+"Dodaj": "Add",
 "seria": "set",
 "treningi": "workouts",
 "serie": "sets",
@@ -644,6 +645,8 @@ export const EN={
 "; pomagają wiosłowania. Możesz dodać z pełnej listy np. odwrotne rozpiętki.": "; rows help. You can add e.g. reverse flyes from the full list.",
 "pomagają wiosłowania": "rows help",
 "Możesz dodać z pełnej listy np. odwrotne rozpiętki.": "You can add e.g. reverse flyes from the full list.",
+"nie pracuje. Brak ćwiczenia z badaniami przyrostu na tę część; pomagają wiosłowania. Możesz dodać z pełnej listy np. odwrotne rozpiętki.": "not worked. No exercise with growth studies for this part; rows help. You can add e.g. reverse flyes from the full list.",
+"pracuje tylko pomocniczo. Brak ćwiczenia z badaniami przyrostu na tę część; pomagają wiosłowania. Możesz dodać z pełnej listy np. odwrotne rozpiętki.": "assists only. No exercise with growth studies for this part; rows help. You can add e.g. reverse flyes from the full list.",
 "Trener AI": "AI coach",
 "zapytaj o plan i technikę": "ask about plans and technique",
 "podłącz własny klucz AI": "connect your own AI key",
@@ -792,5 +795,5 @@ export const EN_PATTERNS={
 "+{0} serii w tym tygodniu": "+{0} sets this week"
 };
 /** Polish openings followed by a value, and word replacements inside values. */
-export const EN_PREFIX=[["Ostatnio ","Last time "],["więc dziś ","so today "],["Wracasz od ","Restart at "],["Dodane: ","Added: "],["Zamienione na: ","Swapped for: "],["Nie będę proponować: ","I won't suggest: "],["Używasz planu: ","Using plan: "],["Siłownia: ","Gym: "],["Plan: ","Plan: "],["Pokaż technikę: ","Show technique: "],["Skopiuj „","Copy “"],["Edytuj plan „","Edit plan “"],["Usunąć plan „","Delete plan “"],["Sprawdź sprzęt w profilu „","Check the equipment in the profile “"],["Plan wgrany: ","Plan loaded: "]];
+export const EN_PREFIX=[["Ostatnio ","Last time "],["więc dziś ","so today "],["Wracasz od ","Restart at "],["Dodane: ","Added: "],["Zamienione na: ","Swapped for: "],["Nie będę proponować: ","I won't suggest: "],["Używasz planu: ","Using plan: "],["Siłownia: ","Gym: "],["Plan: ","Plan: "],["Pokaż technikę: ","Show technique: "],["Skopiuj „","Copy “"],["Edytuj plan „","Edit plan “"],["Usunąć plan „","Delete plan “"],["Sprawdź sprzęt w profilu „","Check the equipment in the profile “"],["Plan wgrany: ","Plan loaded: "],["Partie mięśni na ","Muscle groups for "],["Rekord: ","Best: "]];
 export const EN_REPLACE=[[" na hantel"," per dumbbell"],["masa ciała","bodyweight"],["” i dopasuj do siebie","” and adjust it to you"],["FBW","Full body"],["”? Historia treningów zostanie.","”? Your workout history stays."]];

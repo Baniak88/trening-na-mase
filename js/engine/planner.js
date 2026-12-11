@@ -27,7 +27,7 @@ const ACCESSORY = ['pushup', 'hack'];
 export const weekdayOf = (d = new Date()) => (new Date(d).getDay() + 6) % 7;
 
 /** Default day name from its muscles, e.g. "Klatka + Biceps". */
-export const dayName = mus => (mus.length ? mus.map(m => MUSCLES[m]).join(' + ') : 'Odpoczynek').slice(0, 24);
+export const dayName = mus => (mus.length ? mus.map(m => MUSCLES[m]).join(' + ') : 'Odpoczynek');
 
 /** How many exercises a muscle gets on a day that trains `count` groups. */
 export function exercisesFor(m, count) {

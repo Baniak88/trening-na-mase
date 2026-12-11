@@ -3,6 +3,7 @@
  * Data stays on the phone; export and import move it between devices.
  */
 import {EQUIPMENT, EX, MUSCLES, PLANS} from './data/catalog.js';
+import {dayName} from './engine/planner.js';
 
 const KEY = 'tnm-v1';
 const ALL = EQUIPMENT.map(e => e[0]);
@@ -42,13 +43,18 @@ export function cleanPlan(p) {
   const seen = new Set();
   let days = p.days.slice(0, 7).map((d, i) => {
     const o = {
-      name: String((d && d.name) || 'Dzień ' + (i + 1)).slice(0, 24),
+      name: String((d && d.name) || 'Dzień ' + (i + 1)).slice(0, 60),
       ex: (d && Array.isArray(d.ex) ? d.ex : []).filter(e => e && EX[e.id]).slice(0, 15).map(e => {
         const lo = num(e.lo, 1, 100, 8);
         return {id: e.id, sets: num(e.sets, 1, 10, 3), lo, hi: Math.max(lo, num(e.hi, 1, 100, 12)), rest: num(e.rest, 15, 600, 90)};
       }),
     };
-    if (week) { o.wd = num(d && d.wd, 0, 6, i); o.mus = (d && Array.isArray(d.mus) ? d.mus : []).filter(m => MUSCLES[m]); }
+    if (week) {
+      o.wd = num(d && d.wd, 0, 6, i); o.mus = (d && Array.isArray(d.mus) ? d.mus : []).filter(m => MUSCLES[m]);
+      // names made from the muscle groups used to be cut at 24 characters ("Plecy + Czworogłowe + Dw"): restore the full one
+      const full = dayName(o.mus), cut = o.name.replace(/[\s+]+$/, '');
+      if (o.mus.length && cut.length >= 20 && full.startsWith(cut)) o.name = full;
+    }
     return o;
   });
   if (week) days = days.filter(d => !seen.has(d.wd) && seen.add(d.wd)).sort((a, b) => a.wd - b.wd);
@@ -88,6 +94,7 @@ export function migrate(d) {
   }
   if (!s.profiles.some(p => p.id === s.settings.profile)) s.settings.profile = s.profiles[0].id;
   if (Array.isArray(d.workouts)) s.workouts = d.workouts.filter(validWorkout);
+  for (const w of s.workouts) if (typeof w.dayName === 'string') w.dayName = w.dayName.replace(/\s*\+\s*$/, ''); // names cut at 24 characters ended in " +"
   if (o0(d.settings).dayPick && typeof d.settings.dayPick === 'object') s.settings.dayPick = {stamp: String(d.settings.dayPick.stamp), idx: +d.settings.dayPick.idx || 0};
   if (d.draft && Array.isArray(d.draft.ex)) s.draft = d.draft;
   if (s.draft && s.draft.rest && !(Number.isFinite(s.draft.rest.end) && s.draft.rest.total > 0)) s.draft.rest = null;

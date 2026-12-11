@@ -67,3 +67,22 @@ test('2.12 Start screen texts have English versions', () => {
   for (const t of ['Ten tydzień', 'treningi', 'serie', 'partie', 'gotowe do treningu', 'Grafit i limonka']) assert.notEqual(tr(t), null, t);
   assert.equal(tr('Serie w kolejnych dniach tygodnia: 0, 12, 0, 0, 9, 0, 0'), 'Sets on each day of the week: 0, 12, 0, 0, 9, 0, 0');
 });
+
+test('day names made of muscle groups, plan copies and day pickers are translated', () => {
+  assert.equal(tr('Plecy + Czworogłowe + Dwugłowe ud'), 'Back + Quads + Hamstrings');
+  assert.equal(tr('Pn: Klatka + Biceps · Pt: Plecy + Dwugłowe ud'), 'Mo: Chest + Biceps · Fr: Back + Hamstrings');
+  assert.equal(tr('Skopiuj „Góra / Dół” i dopasuj do siebie'), 'Copy “Upper / Lower” and adjust it to you');
+  assert.equal(tr('Partie mięśni na Piątek'), 'Muscle groups for Friday');
+  assert.equal(tr('+ Dodaj'), '+ Add');
+});
+
+test('history: cut day names and records', () => {
+  addPairs(Object.values(EX).map(e => [e.n, e.en])); // the app adds exercise names the same way
+  assert.equal(tr('Czworogłowe + Pośladki +'), 'Quads + Glutes +');
+  assert.equal(tr('Rekord: Wyciskanie sztangi leżąc'), 'Best: Bench press');
+});
+
+test('plan gaps for the rear delts are translated', () => {
+  assert.equal(tr('Barki, tylny akton: nie pracuje. Brak ćwiczenia z badaniami przyrostu na tę część; pomagają wiosłowania. Możesz dodać z pełnej listy np. odwrotne rozpiętki.'),
+    'Shoulders, rear delt: not worked. No exercise with growth studies for this part; rows help. You can add e.g. reverse flyes from the full list.');
+});
