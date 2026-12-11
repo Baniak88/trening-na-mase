@@ -95,3 +95,10 @@ test('2.12: the old navy default moves to the Volt look once, a later navy choic
   assert.equal(migrate({settings: {theme: 'bogus', uiv: 1}}).settings.theme, 'volt');
   assert.equal(migrate(null).settings.theme, 'volt');
 });
+
+test('week day names cut at 24 characters get their full name back', () => {
+  const s = migrate({customPlans: [{id: 'c1', name: 'Mój', week: true, days: [{wd: 4, name: 'Plecy + Czworogłowe + Dw', mus: ['back', 'quads', 'hams'], ex: []}, {wd: 0, name: 'Moje nogi', mus: ['quads'], ex: []}]}]});
+  const by = wd => s.customPlans[0].days.find(d => d.wd === wd).name;
+  assert.equal(by(4), 'Plecy + Czworogłowe + Dwugłowe ud');
+  assert.equal(by(0), 'Moje nogi');
+});
