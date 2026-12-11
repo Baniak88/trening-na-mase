@@ -336,7 +336,14 @@ export const EN={
 "Zacznij cykl od tego tygodnia": "Start the cycle this week",
 "Motyw": "Theme",
 "Wygląd": "Appearance",
+"Grafit i limonka": "Graphite and lime",
 "Granatowy": "Navy",
+"Ten tydzień": "This week",
+"seria": "set",
+"treningi": "workouts",
+"serie": "sets",
+"partie": "muscle groups",
+"gotowe do treningu": "ready to train",
 "Jasny": "Light",
 "Jak telefon": "Same as phone",
 "Gryf": "Barbell",
@@ -700,6 +707,7 @@ export const EN={
 "Np. pn / wt / czw / pt / sob": "E.g. Mon / Tue / Thu / Fri / Sat"
 };
 export const EN_PATTERNS={
+"Serie w kolejnych dniach tygodnia: {0}, {1}, {2}, {3}, {4}, {5}, {6}": "Sets on each day of the week: {0}, {1}, {2}, {3}, {4}, {5}, {6}",
 "T{0}": "W{0}",
 "cel: {0}–{1} · RIR {2}": "target: {0}–{1} · RIR {2}",
 "cel: {0}–{1} · RIR {2}–{3}": "target: {0}–{1} · RIR {2}–{3}",

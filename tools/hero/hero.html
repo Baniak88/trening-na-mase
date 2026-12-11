@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><body style="margin:0;background:transparent">
+<div id="v" style="width:1200px;height:900px"></div>
+<script type="module">
+import {POSES} from '../../js/data/poses3d.js';
+import * as F from '../../js/fig3d.js';
+await F.loadBody();
+F.setTint(0xB8EE00, 0xDCF38C);
+// show(pose id, muscles {key: 1 | 0.5}, k = phase 0..1, yaw offset in degrees, figure only = hide machines and cables)
+window.show = (id, m, k, yaw, bare) => {
+  F.mount3d(document.getElementById('v'), POSES[id], m, {}); F.hold3d(k); const R = F._R(); R.yaw = yaw || 0;
+  R.props.visible = R.tools.visible = !bare; for (const c of R.cables) c.line.visible = !bare;
+};
+window.ready = true;
+</script></body></html>

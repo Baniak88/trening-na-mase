@@ -68,7 +68,7 @@ function applyLang() {
   setLang(l);
 }
 applyLang();
-const applyTheme = () => { const t = S.settings.theme || 'navy'; if (t === 'system') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; const mc = document.querySelector('meta[name=theme-color]'); if (mc) mc.setAttribute('content', t === 'light' ? '#F2F2F7' : t === 'navy' ? '#1A1D29' : '#000000'); };
+const applyTheme = () => { const t = S.settings.theme || 'volt'; if (t === 'system') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; const mc = document.querySelector('meta[name=theme-color]'); if (mc) mc.setAttribute('content', t === 'light' ? '#F2F2F7' : t === 'navy' ? '#1A1D29' : t === 'volt' ? '#0E0F11' : '#000000'); };
 applyTheme();
 if (!S.settings.cycleStart) S.settings.cycleStart = weekStart().toISOString();
 const UI = {stack: [], permSwap: false, tab: S.draft && Date.now() - new Date(S.draft.started) < 12 * 3600e3 ? 'train' : 'home', sub: null, fromSettings: false, cur: null, sel: null, chartEx: null, openW: null, delW: null, summary: null, sheet: null,
@@ -309,6 +309,7 @@ function start3d(el, id) {
   const ex = EX[id]; const m = {}; for (const k in ex.m) m[k] = ex.m[k] >= 1 ? 1 : 0.5;
   (fig3d ? Promise.resolve(fig3d) : import('./fig3d.js').then(mod => mod.loadBody().then(() => (fig3d = mod)))).then(mod => {
     if (!el.isConnected) return;
+    if (document.documentElement.dataset.theme === 'volt') mod.setTint(0xB8EE00, 0xDCF38C); else mod.setTint();
     mod.mount3d(el, POSES3D[id], m, {reduced: REDUCED, onPhase: k => { const t = $('#tag3d'); if (t) { const v = k < 0.5 ? 'Pozycja 1' : 'Pozycja 2'; if (t.textContent !== tt(v)) t.textContent = tt(v); } }});
   }).catch(() => { GL_OK = false; if (UI.sheet && UI.sheet.id === id) { UI.sheet.view = 'ill'; renderSheet(false); } });
 }
@@ -604,6 +605,28 @@ const ICON = {
   settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
 };
 const icon = (k, color) => '<span class="ticon" style="background:' + color + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg></span>';
+/* Volt look: hero renders of the 3D figure (img/hero, made by tools/hero) and the week's sets chart. */
+const VOLT = () => document.documentElement.dataset.theme === 'volt';
+const HERO_OF = {chest: 'chestsh', delts: 'shoulders', back: 'back', biceps: 'arms', triceps: 'arms', quads: 'legs', hams: 'legs', calves: 'legs', glutes: 'glutes', abs: 'abs', forearms: 'forearms'};
+/** Hero image for a set of exercises: the group carrying most of the work, or the full-body one when no group leads. */
+function heroFor(items) {
+  const g = {}; let all = 0;
+  for (const it of items || []) { const m = EX[it.id] ? EX[it.id].m : {}; for (const k in m) { const w = m[k] * (it.sets || 3); g[HERO_OF[k]] = (g[HERO_OF[k]] || 0) + w; all += w; } }
+  const top = Object.entries(g).sort((a, b) => b[1] - a[1])[0];
+  return 'img/hero/' + (top && top[1] >= all * 0.42 ? top[0] : 'full') + '.webp';
+}
+const heroImg = src => VOLT() ? '<img class="hero-img" src="' + src + '" alt="" decoding="async">' : '';
+/** Sets done on each day of this week (Monday first). */
+function weekSets() {
+  const ws = weekStart(), n = [0, 0, 0, 0, 0, 0, 0];
+  for (const w of S.workouts) { const d = new Date(w.date); if (d >= ws) { const i = Math.floor((d - ws) / 864e5); if (i >= 0 && i < 7) n[i] += w.ex.reduce((a, q) => a + q.sets.length, 0); } }
+  return n;
+}
+function weekChart() {
+  const n = weekSets(), today = weekdayOf(), max = Math.max(...n, 1), tot = n.reduce((a, b) => a + b, 0);
+  return '<section class="card wkchart"><div class="wkc-h"><span class="sec-t">Ten tydzień</span><span class="wkc-v"><b>' + tot + '</b> ' + (tot === 1 ? 'seria' : 'serii') + '</span></div><div class="wkc-bars" role="img" aria-label="Serie w kolejnych dniach tygodnia: ' + n.join(', ') + '">' +
+    n.map((v, i) => '<div class="wkc-col' + (i === today ? ' now' : '') + '"><span class="wkc-bar" style="height:' + Math.max(8, Math.round(v / max * 100)) + '%"' + (v ? '' : ' data-zero') + '></span><span class="wkc-d">' + WD_SHORT[i] + '</span></div>').join('') + '</div></section>';
+}
 function viewStart() {
   const st = S.settings; const t = S.draft ? null : ensureToday(); const rec = recovery(S.workouts);
   const ready = TRAINABLE.filter(m => status(rec[m].pct) === 'ready').length;
@@ -615,12 +638,12 @@ function viewStart() {
   if (S.draft) {
     const [dn, dt] = counts(S.draft);
     if (Date.now() - new Date(S.draft.started) > 12 * 3600e3) h += '<section class="card hero"><div class="eyebrow">Niezakończony trening</div><h2>' + esc(S.draft.title || 'Trening') + '</h2><p class="muted">Zaczęty ' + dateStr(S.draft.started) + ', zrobione ' + dn + ' z ' + dt + ' serii. Zapisz go albo porzuć, żeby zacząć dzisiejszy.</p><div class="hero-btns"><button class="btn primary big" data-act="stale-save"' + (dn ? '' : ' disabled') + '>Zapisz</button><button class="btn big" data-act="stale-drop">Porzuć</button></div></section>';
-    else h += '<section class="card hero"><div class="eyebrow">Trening w toku</div><h2>' + esc(S.draft.title || 'Trening') + '</h2><p class="muted">' + dn + ' z ' + dt + ' serii</p><button class="btn primary big" data-act="back-train">Wróć do treningu</button></section>';
+    else h += '<section class="card hero pic">' + heroImg(heroFor(S.draft.ex.map(q => ({id: q.id, sets: q.sets.length})))) + '<div class="eyebrow">Trening w toku</div><h2>' + esc(S.draft.title || 'Trening') + '</h2><p class="muted">' + dn + ' z ' + dt + ' serii</p><button class="btn primary big" data-act="back-train">Wróć do treningu</button></section>';
   } else if (t.rest) {
     const n = t.next ? plan().days[t.next.idx] : null;
     h += '<section class="card hero"><div class="eyebrow">Dziś</div><h2>Dzień wolny</h2><p class="muted">' + (n ? 'Następny trening: ' + WEEKDAYS[n.wd].toLowerCase() + ', ' + esc(n.name) + '.' : 'Mięśnie rosną, kiedy odpoczywasz.') + '</p><button class="btn big" data-act="go" data-tab="plan">Zobacz plan tygodnia</button></section>';
   } else {
-    h += '<section class="card hero"><div class="eyebrow">Dziś</div><h2>' + esc(t.title) + '</h2><p class="muted">' + exWord(t.items.length) + ' · ok. ' + t.estMin + ' min</p><div class="hero-btns"><button class="btn primary big" data-act="start-go"' + (t.items.length ? '' : ' disabled') + '>Zacznij trening</button><button class="btn big" data-act="go" data-tab="train">Podgląd</button></div></section>';
+    h += '<section class="card hero pic">' + heroImg(heroFor(t.items)) + '<div class="eyebrow">Dziś</div><h2>' + esc(t.title) + '</h2><p class="muted">' + exWord(t.items.length) + ' · ok. ' + t.estMin + ' min</p><div class="hero-btns"><button class="btn primary big" data-act="start-go"' + (t.items.length ? '' : ' disabled') + '>Zacznij trening</button><button class="btn big" data-act="go" data-tab="train">Podgląd</button></div></section>';
   }
   const tiles = [
     ['plan', 'Plan tygodnia', perWeek ? perWeek + ' ' + daysWord(perWeek) + ' w tygodniu' : 'ustaw dni i partie', '#34C759', 'go', 'plan'],
@@ -630,6 +653,11 @@ function viewStart() {
     ['know', 'Wiedza', 'zasady i badania', '#5856D6', 'go-know', ''],
   ];
   tiles.splice(1, 0, ['ai', 'Trener AI', aiReady(S.ai) ? 'zapytaj o plan i technikę' : 'podłącz własny klucz AI', '#0A84FF', 'go-ai', '']);
+  if (VOLT()) {
+    const sets = weekSets().reduce((a, b) => a + b, 0);
+    h += '<div class="stats3">' + [['train', thisWeek, 'treningi', 'w tym tygodniu'], ['progress', sets, 'serie', 'w tym tygodniu'], ['recovery', ready + '/' + TRAINABLE.length, 'partie', 'gotowe do treningu']].map(([k, v, l, sub]) => '<div class="st3"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg><b>' + v + '</b><span>' + l + '</span><small>' + sub + '</small></div>').join('') + '</div>';
+    h += weekChart();
+  }
   h += '<div class="tiles">' + tiles.map(([k, l, sub, col, act, tab]) => '<button class="tile" data-act="' + act + '"' + (tab ? ' data-tab="' + tab + '"' : '') + '>' + icon(k, col) + '<b>' + l + '</b><span>' + sub + '</span></button>').join('') + '</div>';
   h += '<ul class="list"><li><button class="lrow" data-act="go-settings">' + icon('settings', '#8E8E93') + '<span class="lmain"><b>Ustawienia</b><span>Siłownie i sprzęt, gotowe plany, cykl, kopia danych</span></span><span class="chev">›</span></button></li></ul>';
   return h + '</div>';
@@ -756,7 +784,7 @@ function viewAtlas() {
   if (!part) {
     h += '<h2 class="step-t">Wybierz <em>partię</em></h2><div class="parts">' + PARTS.map(([k, l, ms, ph]) => {
       const all = Object.values(EX).filter(e => listable(e, true) && primary(e).some(m => ms.includes(m))); const nEv = all.filter(usable).length;
-      return '<button class="part" data-act="at-part" data-v="' + k + '"><span class="part-ph">' + (EX[ph] ? (EX[ph].ek ? '<img class="ill" src="' + illSrc(EX[ph], 1) + '" alt="" loading="lazy" decoding="async">' : '<img src="' + photoSrc(EX[ph], 1) + '" alt="" loading="lazy">') : '') + '</span><b>' + l + '</b><span class="pn">' + exWord(all.length) + '</span>' + (nEv ? '<span class="pe">✓ ' + nEv + ' z badaniami</span>' : '<span class="pe muted">bez badań</span>') + '</button>';
+      return '<button class="part" data-act="at-part" data-v="' + k + '"><span class="part-ph">' + (VOLT() ? '<img class="hero-part" src="img/hero/' + k + '.webp" alt="" loading="lazy" decoding="async">' : EX[ph] ? (EX[ph].ek ? '<img class="ill" src="' + illSrc(EX[ph], 1) + '" alt="" loading="lazy" decoding="async">' : '<img src="' + photoSrc(EX[ph], 1) + '" alt="" loading="lazy">') : '') + '</span><b>' + l + '</b><span class="pn">' + exWord(all.length) + '</span>' + (nEv ? '<span class="pe">✓ ' + nEv + ' z badaniami</span>' : '<span class="pe muted">bez badań</span>') + '</button>';
     }).join('') + '</div><p class="muted small hint-p"><span class="evok">✓ Badania</span> = badania pokazały przyrost mięśni przy tym ćwiczeniu albo jego bliskim wariancie. Tylko takie ćwiczenia dobieram automatycznie.</p>';
     return h + '</div>';
   }
@@ -839,7 +867,7 @@ function viewSettings() {
     '<div class="cycgrid">' + CYCLE.map((c, i) => '<div' + (i === wk ? ' class="now"' : '') + '><b>T' + (i + 1) + '</b><span>' + (c.deload ? 'lżej' : 'RIR ' + c.rir) + '</span></div>').join('') + '</div>' +
     '<p class="muted small">Wysiłek rośnie z tygodnia na tydzień, co 6. tydzień jest lżejszy.</p><button class="btn sm" data-act="cycle-reset">Zacznij cykl od tego tygodnia</button></section>';
   h += '<section class="card stack" style="gap:10px"><div class="sec-t" data-noi18n>Język · Language</div><div class="seg" style="grid-template-columns:repeat(3,1fr)" role="group" aria-label="Język">' + [['auto', 'Automatycznie'], ['pl', 'Polski'], ['en', 'English']].map(([k, l]) => '<button data-act="set-lang" data-v="' + k + '" aria-pressed="' + ((st.lang || 'auto') === k) + '"' + (k !== 'auto' ? ' data-noi18n' : '') + '>' + l + '</button>').join('') + '</div><p class="muted small">Język aplikacji. Automatycznie: polski na telefonach po polsku, angielski na pozostałych.</p></section>';
-  h += '<section class="card stack" style="gap:10px"><div class="sec-t">Wygląd</div><div class="seg" style="grid-template-columns:repeat(3,1fr)" role="group" aria-label="Motyw">' + [['navy', 'Granatowy'], ['light', 'Jasny'], ['system', 'Jak telefon']].map(([k, l]) => '<button data-act="set-theme" data-v="' + k + '" aria-pressed="' + ((st.theme || 'navy') === k) + '">' + l + '</button>').join('') + '</div></section>';
+  h += '<section class="card stack" style="gap:10px"><div class="sec-t">Wygląd</div><div class="seg" style="grid-template-columns:repeat(2,1fr)" role="group" aria-label="Motyw">' + [['volt', 'Grafit i limonka'], ['navy', 'Granatowy'], ['light', 'Jasny'], ['system', 'Jak telefon']].map(([k, l]) => '<button data-act="set-theme" data-v="' + k + '" aria-pressed="' + ((st.theme || 'volt') === k) + '">' + l + '</button>').join('') + '</div></section>';
   h += '<section class="card stack" style="gap:10px"><div class="sec-t">Przerwa między seriami</div><div class="seg" style="grid-template-columns:1fr 1fr" role="group" aria-label="Start przerwy"><button data-act="set-rest-auto" data-v="1" aria-pressed="' + (st.restAuto !== false) + '">Sama po serii</button><button data-act="set-rest-auto" data-v="0" aria-pressed="' + (st.restAuto === false) + '">Ręcznie</button></div>' +
     '<div class="seg" style="grid-template-columns:1fr 1fr" role="group" aria-label="Sygnał końca przerwy"><button data-act="set-rest-sound" data-v="1" aria-pressed="' + (st.restSound !== false) + '">Dźwięk i wibracja</button><button data-act="set-rest-sound" data-v="0" aria-pressed="' + (st.restSound === false) + '">Tylko wibracja</button></div>' +
     '<p class="muted small">Odliczanie rusza po odhaczeniu serii, a długość bierze z planu. Ręcznie włączysz ją przyciskiem ⏱ przy ćwiczeniu. Ostatnie 3 sekundy pikają, a koniec przerwy daje sygnał. W aplikacji na Androida przyjdzie też powiadomienie, gdy telefon jest zablokowany.</p></section>';
